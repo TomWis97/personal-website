@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Tom Wishaupt – design tokens · version 1.0
+   Source: brand sheet "Tom Wishaupt logo 1.0" (PDF) + updated logo (SVG).
+   Values marked "sheet" are measured from the PDF. Values marked "added" are
+   not in the sheet; they were approved by Tom to complete the system.
+   Desktop sizes = the sheet's 1080 px artboard at 1:1.
+   ========================================================================== */
+
+:root {
+  color-scheme: only light;   /* "only" also stops browsers from darkening the page themselves */
+
+  /* ---- Brand palette (sheet, page 1 swatches) -------------------------- */
+  --tw-blue:  #0f85ba;
+  --tw-sky:   #91c9e8;
+  --tw-mist:  #e4ebef;
+  --tw-cream: #fff8ee;
+  --tw-peach: #f7b97c;
+  --tw-red:   #e54c29;
+  --tw-ink:   #330a04;   /* sheet: every piece of text is this dark brown */
+  --tw-white: #ffffff;   /* sheet: page background */
+
+  /* Taken from the logo's eye gradients, used for hover states (added) */
+  --tw-red-deep: #cd4028;  /* outer stop of the orange eye ring */
+  --tw-sky-deep: #7cadcd;  /* mid stop of the blue eye ring */
+
+  /* ---- Semantic roles ------------------------------------------------- */
+  --tw-color-bg:           var(--tw-white);
+  --tw-color-text:         var(--tw-ink);
+  --tw-color-surface-warm: var(--tw-cream);
+  --tw-color-surface-cool: var(--tw-mist);
+  --tw-color-bubble-warm:  var(--tw-cream);
+  --tw-color-bubble-cool:  var(--tw-mist);
+  --tw-color-accent:       var(--tw-red);
+  --tw-color-link:         var(--tw-color-text);   /* added */
+  --tw-color-link-line:    var(--tw-blue);         /* added */
+  --tw-color-focus:        var(--tw-blue);         /* added */
+
+  /* ---- Font families (sheet) ------------------------------------------ */
+  --tw-font-title:    "Geologica", "Segoe UI", system-ui, sans-serif;   /* titles, 600 */
+  --tw-font-subtitle: "Work Sans", "Segoe UI", system-ui, sans-serif;   /* subtitles, quotes, buttons */
+  --tw-font-body:     "Open Sans", "Segoe UI", system-ui, sans-serif;   /* running text */
+
+  /* ---- Weights ---------------------------------------------------------- */
+  --tw-weight-regular:  400;
+  --tw-weight-semibold: 600;   /* sheet: titles and button labels */
+
+  /* ---- Type scale ------------------------------------------------------- */
+  --tw-text-title:    clamp(2rem, 1.4rem + 2.4vw, 2.8125rem);   /* sheet 45px */
+  --tw-text-h2:       clamp(1.625rem, 1.3rem + 1.3vw, 2.125rem); /* added 34px */
+  --tw-text-h3:       1.375rem;                                  /* added 22px */
+  --tw-text-subtitle: clamp(1.25rem, 1rem + 1.1vw, 1.6875rem);   /* sheet 27px */
+  --tw-text-quote:    clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);  /* sheet 21px */
+  --tw-text-button:   1.2rem;                                    /* sheet 19.2px */
+  --tw-text-body:     1rem;                                      /* sheet 15.84px → 16px */
+  --tw-text-small:    0.875rem;                                  /* added 14px */
+
+  --tw-leading-title:    1.15;
+  --tw-leading-subtitle: 1.35;
+  --tw-leading-body:     1.7;   /* sheet: 27px on 15.84px */
+  --tw-leading-quote:    1.38;  /* sheet: 29px on 21.12px */
+  --tw-leading-button:   1.2;
+
+  /* ---- Radius (sheet) --------------------------------------------------- */
+  --tw-radius-button: 9px;
+  --tw-radius-card:   10px;
+  --tw-radius-photo:  23px;
+
+  /* ---- Spacing (added, 4px scale) --------------------------------------- */
+  --tw-space-1: 0.25rem;
+  --tw-space-2: 0.5rem;
+  --tw-space-3: 0.75rem;
+  --tw-space-4: 1rem;
+  --tw-space-5: 1.25rem;
+  --tw-space-6: 1.5rem;
+  --tw-space-8: 2rem;
+  --tw-space-10: 2.5rem;
+  --tw-space-12: 3rem;
+  --tw-space-16: 4rem;
+  --tw-space-24: 6rem;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --tw-page-margin:   clamp(1.25rem, 10vw, 6.75rem); /* sheet: 107px of 1080 ≈ 10% */
+  --tw-content-width: 54rem;                         /* sheet: ~866px text column */
+
+  /* ---- Button tokens (sheet: 43px tall, 9px radius, Work Sans 600) ------ */
+  --tw-btn-padding-y: 0.625rem;
+  --tw-btn-padding-x: 1.75rem;
+
+  --tw-btn-primary-bg:       var(--tw-red);
+  --tw-btn-primary-fg:       var(--tw-cream);    /* sheet: cream, not pure white */
+  --tw-btn-primary-bg-hover: var(--tw-red-deep);
+
+  --tw-btn-secondary-bg:       var(--tw-sky);
+  --tw-btn-secondary-fg:       var(--tw-white);  /* sheet; Tom's deliberate choice (1.8:1 contrast) */
+  --tw-btn-secondary-bg-hover: var(--tw-sky-deep);
+
+  /* ---- Quote card tokens (sheet) ---------------------------------------- */
+  --tw-quote-bg:       var(--tw-color-surface-warm);
+  --tw-quote-plate:    var(--tw-color-surface-cool);
+  --tw-quote-plate-shadow: -11px 12px 0 -4px var(--tw-quote-plate); /* offset plate, bottom-left */
+  --tw-quote-padding:  1.25rem 2rem 1.375rem 2.5rem; /* top right bottom left */
+}

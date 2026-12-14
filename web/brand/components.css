@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Tom Wishaupt – base styles and components
+   Requires tokens.css. Element defaults use :where() so they have zero
+   specificity and are easy to override.
+   ========================================================================== */
+
+/* ---- Base ---------------------------------------------------------------- */
+:where(body) {
+  margin: 0;
+  background: var(--tw-color-bg);
+  color: var(--tw-color-text);
+  font-family: var(--tw-font-body);
+  font-size: var(--tw-text-body);
+  line-height: var(--tw-leading-body);
+}
+
+:where(h1, h2, h3, .tw-title) {
+  font-family: var(--tw-font-title);
+  font-weight: var(--tw-weight-semibold);
+  line-height: var(--tw-leading-title);
+  color: var(--tw-color-text);
+  margin: 0 0 0.25em;
+  text-wrap: balance;
+}
+:where(h1, .tw-title) { font-size: var(--tw-text-title); }
+:where(h2) { font-size: var(--tw-text-h2); }
+:where(h3) { font-size: var(--tw-text-h3); }
+
+:where(.tw-subtitle) {
+  font-family: var(--tw-font-subtitle);
+  font-weight: var(--tw-weight-regular);
+  font-size: var(--tw-text-subtitle);
+  line-height: var(--tw-leading-subtitle);
+  margin: 0 0 var(--tw-space-10);
+}
+
+:where(p) { margin: 0 0 1em; text-wrap: pretty; }
+
+:where(a) {
+  color: var(--tw-color-link);
+  text-decoration-line: underline;
+  text-decoration-color: var(--tw-color-link-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+:where(a:hover) { text-decoration-color: var(--tw-red); }
+
+:where(:focus-visible) {
+  outline: 3px solid var(--tw-color-focus);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--tw-sky); color: var(--tw-ink); }
+
+/* ---- Buttons ------------------------------------------------------------- */
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: var(--tw-btn-padding-y) var(--tw-btn-padding-x);
+  border: 0;
+  border-radius: var(--tw-radius-button);
+  font-family: var(--tw-font-subtitle);
+  font-weight: var(--tw-weight-semibold);
+  font-size: var(--tw-text-button);
+  line-height: var(--tw-leading-button);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.tw-btn:active { transform: translateY(1px); }
+.tw-btn:focus-visible { outline: 3px solid var(--tw-color-focus); outline-offset: 2px; }
+.tw-btn:disabled,
+.tw-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.tw-btn--primary {
+  background: var(--tw-btn-primary-bg);
+  color: var(--tw-btn-primary-fg);
+}
+.tw-btn--primary:hover { background: var(--tw-btn-primary-bg-hover); }
+
+.tw-btn--secondary {
+  background: var(--tw-btn-secondary-bg);
+  color: var(--tw-btn-secondary-fg);
+}
+.tw-btn--secondary:hover { background: var(--tw-btn-secondary-bg-hover); }
+
+/* ---- Quote card -----------------------------------------------------------
+   Cream card, 10px radius, with a mist "plate" peeking out bottom-left.
+   The card surface is drawn in ::after so the optional eye bubble (::before)
+   can sit behind it without z-index trouble in the surrounding page.        */
+.tw-quote {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: var(--tw-quote-padding);
+  font-family: var(--tw-font-subtitle);
+  font-style: italic;
+  font-weight: var(--tw-weight-regular);
+  font-size: var(--tw-text-quote);
+  line-height: var(--tw-leading-quote);
+  color: var(--tw-color-text);
+}
+.tw-quote::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tw-quote-bg);
+  border-radius: var(--tw-radius-card);
+  box-shadow: var(--tw-quote-plate-shadow);
+}
+.tw-quote p { margin: 0; }
+.tw-quote p + p { margin-top: 0.6em; }
+.tw-quote cite,
+.tw-quote figcaption {            /* added: attribution is not in the sheet */
+  display: block;
+  margin-top: 0.75em;
+  font-family: var(--tw-font-body);
+  font-style: normal;
+  font-size: var(--tw-text-small);
+  line-height: 1.5;
+}
+
+/* Optional: the mist eye-bubble behind the card's left edge (sheet p.1) */
+.tw-quote--bubble { margin-left: clamp(1.5rem, 4vw, 2.75rem); }
+.tw-quote--bubble::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  width: 211px;
+  aspect-ratio: 1;
+  left: -71px;
+  top: -37px;
+  background: var(--tw-color-bubble-cool);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 211.1 211.1%22 fill=%22%23000%22%3E%3Cpath d=%22M26.8 57.1L26.8 57.1C53.6 13.6 110.5 -0 154 26.8C197.5 53.6 211.1 110.6 184.3 154.1C157.6 197.6 100.6 211.1 57.1 184.4C13.6 157.6 -0 100.6 26.8 57.1Z%22/%3E%3Cpath d=%22M76.4 20L53.9 1.3L138.9 20.1L96.7 80.1L93 49.6Z%22/%3E%3Cpath d=%22M146.4 188.7L170.5 205.2L84.1 194.5L120.6 130.7L127.1 160.8Z%22/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 211.1 211.1%22 fill=%22%23000%22%3E%3Cpath d=%22M26.8 57.1L26.8 57.1C53.6 13.6 110.5 -0 154 26.8C197.5 53.6 211.1 110.6 184.3 154.1C157.6 197.6 100.6 211.1 57.1 184.4C13.6 157.6 -0 100.6 26.8 57.1Z%22/%3E%3Cpath d=%22M76.4 20L53.9 1.3L138.9 20.1L96.7 80.1L93 49.6Z%22/%3E%3Cpath d=%22M146.4 188.7L170.5 205.2L84.1 194.5L120.6 130.7L127.1 160.8Z%22/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---- Portrait ------------------------------------------------------------ */
+.tw-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--tw-radius-photo);
+}
+
+/* ---- Decorative bubbles -------------------------------------------------
+   Large, quiet shapes behind content (sheet: cream bubble behind the text,
+   mist bubble top-left on p.2). Put them inside a .tw-stage so they are
+   clipped at its edges instead of causing horizontal scroll.              */
+.tw-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.tw-bubble {
+  position: absolute;
+  z-index: -1;
+  width: var(--tw-bubble-size, 40rem);
+  aspect-ratio: 1;
+  background: var(--tw-bubble-color, var(--tw-color-bubble-warm));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 672.2 672.2%22 fill=%22%23000%22%3E%3Cpath d=%22M85.2 181.7L85.2 181.7C170.5 43.1 351.9 0 490.4 85.2L490.4 85.2C629 170.5 672.2 351.9 586.9 490.4C501.7 628.9 320.3 672.1 181.7 586.9L181.7 586.9C43.2 501.6 0 320.2 85.2 181.7Z%22/%3E%3Cpath d=%22M243.1 63.7L171.7 4.1L442.3 63.8L307.8 255.1L296.1 157.8Z%22/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 672.2 672.2%22 fill=%22%23000%22%3E%3Cpath d=%22M85.2 181.7L85.2 181.7C170.5 43.1 351.9 0 490.4 85.2L490.4 85.2C629 170.5 672.2 351.9 586.9 490.4C501.7 628.9 320.3 672.1 181.7 586.9L181.7 586.9C43.2 501.6 0 320.2 85.2 181.7Z%22/%3E%3Cpath d=%22M243.1 63.7L171.7 4.1L442.3 63.8L307.8 255.1L296.1 157.8Z%22/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.tw-bubble--eye {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 211.1 211.1%22 fill=%22%23000%22%3E%3Cpath d=%22M26.8 57.1L26.8 57.1C53.6 13.6 110.5 -0 154 26.8C197.5 53.6 211.1 110.6 184.3 154.1C157.6 197.6 100.6 211.1 57.1 184.4C13.6 157.6 -0 100.6 26.8 57.1Z%22/%3E%3Cpath d=%22M76.4 20L53.9 1.3L138.9 20.1L96.7 80.1L93 49.6Z%22/%3E%3Cpath d=%22M146.4 188.7L170.5 205.2L84.1 194.5L120.6 130.7L127.1 160.8Z%22/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 211.1 211.1%22 fill=%22%23000%22%3E%3Cpath d=%22M26.8 57.1L26.8 57.1C53.6 13.6 110.5 -0 154 26.8C197.5 53.6 211.1 110.6 184.3 154.1C157.6 197.6 100.6 211.1 57.1 184.4C13.6 157.6 -0 100.6 26.8 57.1Z%22/%3E%3Cpath d=%22M76.4 20L53.9 1.3L138.9 20.1L96.7 80.1L93 49.6Z%22/%3E%3Cpath d=%22M146.4 188.7L170.5 205.2L84.1 194.5L120.6 130.7L127.1 160.8Z%22/%3E%3C/svg%3E");
+}
+.tw-bubble--mist  { --tw-bubble-color: var(--tw-color-bubble-cool); }
+.tw-bubble--cream { --tw-bubble-color: var(--tw-color-bubble-warm); }
+/* Point the tail another way without editing the SVG */
+.tw-bubble--flip-x { transform: scaleX(-1); }
+.tw-bubble--flip-y { transform: scaleY(-1); }
+.tw-bubble--rotate-180 { transform: rotate(180deg); }
+
+/* ---- Utility surfaces ---------------------------------------------------- */
+.tw-surface-warm { background: var(--tw-color-surface-warm); }
+.tw-surface-cool { background: var(--tw-color-surface-cool); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-btn { transition: none; }
+}

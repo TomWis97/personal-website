@@ -1,155 +1,524 @@
 /* Keep in mind that I'm a sysadmin, not a web designer. */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&&family=Roboto+Slab:wght@300&display=swap');
-
-@media only screen and (max-width: 600px) {
-        /* I'm so sorry for !important. */
-    #container {
-        max-width: unset !important;
-        min-width: unset !important;
-        width: auto !important;
-        margin: 0 !important;
-        overflow: hidden;
-    }
-
-    header img {
-        display: block !important;
-        width: auto !important;
-        float: unset !important;
-        height: 10em !important;
-        margin: auto;
-    }
-
-    .name {
-        float: unset !important;
-        width: 100% !important;
-    }
-
-}
+/* Colours, fonts, buttons, the quote card and the bubbles come from brand/.
+   This file only arranges them on the page. */
 
 :root {
-    --main-text-color: #000000;
-    --subtle-text-color: #5c5c5c;
+    /* Width of the text column: the brand's 54rem, with ~10% page margin on smaller screens */
+    --column: min(100% - 2 * var(--tw-page-margin), var(--tw-content-width));
+    /* The narrow column beside it (portrait, side photo), as on the brand sheet */
+    --side: 270px;
+    /* Space between the chapters: 3rem on phones, growing to 4.5rem on wide screens.
+       Keep it clearly bigger than the gaps inside a chapter, so they stay apart. */
+    --chapter-gap: clamp(3rem, 1.5rem + 4vw, 4.5rem);
 }
 
-html {
-    font-family: 'Open Sans', sans-serif;
-    background-image: url("background-wood.png");
-    color: var(--main-text-color);
-    scroll-behavior: smooth;
+main > * {
+    width: var(--column);
+    margin-inline: auto;
 }
 
-.button {
-    width: 50px;
+/* Room at the top for the floating bar: its distance from the top (0.75rem)
+   plus its height without the logo (43px buttons + 2 × 8px padding).
+   When the logo appears the bar grows over the page, so nothing moves. */
+main { padding-top: calc(0.75rem + 59px); }
+
+/* ---- Floating bar with the links ------------------------------------------
+   The one piece of glass on the page: it stays in view while the rest
+   scrolls underneath. Everything else is flat, as the brand sheet wants.
+   It floats above the page (fixed) because it gets taller when the logo
+   appears; main keeps the room free that it takes at the top. */
+.bar {
     position: fixed;
-    float: right;
-    right: 10px;
+    top: 0.75rem;
+    left: max(var(--tw-page-margin), (100% - var(--tw-content-width)) / 2);   /* the text column's left edge */
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: fit-content;
+    padding: 0.5rem;
+    border-radius: 17px;   /* button radius + padding, so the corners run parallel */
+
+    /* Frosted glass: a see-through cool tint over a blurred copy of what is behind,
+       with light catching the edges */
+    background: color-mix(in srgb, var(--tw-mist) 45%, transparent);
+    -webkit-backdrop-filter: blur(8px) saturate(1.8);
+            backdrop-filter: blur(8px) saturate(1.8);
+    box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--tw-color-text) 16%, transparent),   /* outline */
+        inset 0 2px 3px -1px color-mix(in srgb, var(--tw-white) 90%, transparent),   /* light on the top edge */
+        inset 0 -2px 3px -1px color-mix(in srgb, var(--tw-white) 45%, transparent),  /* and a little on the bottom */
+        inset 0 0 14px 0 color-mix(in srgb, var(--tw-white) 22%, transparent),       /* soft glow inside the rim */
+        0 10px 26px -10px color-mix(in srgb, var(--tw-ink) 55%, transparent);        /* lifts it off the page */
+}
+
+/* Chrome and Edge only (script.js adds .lens there): the rim of the bar bends
+   what is behind it, like the edge of a lens, and only the middle is frosted.
+   Safari and Firefox cannot use an SVG filter here and keep the version above.
+
+   How the filter works:
+   1. edge:  the bar's own shape, blurred, so it fades out towards the rim
+   2. x, y:  how steeply it fades, left/right and up/down
+   3. slope: both packed into one picture (red = left/right, green = up/down)
+   4. bent:  what is behind the bar, pushed inwards along that slope
+   5. frost: what is behind the bar, blurred, and kept only away from the rim
+   To tune: the first stdDeviation is the width of the rim, scale is how far
+   it bends, the second stdDeviation is how frosted the middle is. */
+.lens .bar {
+    background: color-mix(in srgb, var(--tw-mist) 38%, transparent);
+    backdrop-filter: url("data:image/svg+xml,\
+<svg xmlns='http://www.w3.org/2000/svg'>\
+<filter id='lens' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'>\
+<feGaussianBlur in='SourceAlpha' stdDeviation='10' result='edge'/>\
+<feOffset in='edge' dx='-5' result='l'/><feOffset in='edge' dx='5' result='r'/>\
+<feComposite in='l' in2='r' operator='arithmetic' k2='0.5' k3='-0.5' k4='0.5' result='x'/>\
+<feOffset in='edge' dy='-5' result='u'/><feOffset in='edge' dy='5' result='d'/>\
+<feComposite in='u' in2='d' operator='arithmetic' k2='0.5' k3='-0.5' k4='0.5' result='y'/>\
+<feColorMatrix in='x' values='0 0 0 1 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1' result='red'/>\
+<feColorMatrix in='y' values='0 0 0 0 0  0 0 0 1 0  0 0 0 0 0  0 0 0 0 1' result='green'/>\
+<feComposite in='red' in2='green' operator='arithmetic' k2='1' k3='1' result='slope'/>\
+<feDisplacementMap in='SourceGraphic' in2='slope' scale='180' xChannelSelector='R' yChannelSelector='G' result='bent'/>\
+<feGaussianBlur in='SourceGraphic' stdDeviation='2' result='blurred'/>\
+<feComponentTransfer in='edge' result='middle'><feFuncA type='table' tableValues='0 0 0 0 0 0.5 1'/></feComponentTransfer>\
+<feComposite in='blurred' in2='middle' operator='in' result='frost'/>\
+<feMerge><feMergeNode in='bent'/><feMergeNode in='frost'/></feMerge>\
+</filter></svg>#lens") saturate(1.8);
+}
+
+/* What sits on the glass: the logo (only after scrolling), the red Blog
+   button (a brand button), and two icons. */
+.bar .tw-btn { margin-right: 0.25rem; }
+
+.bar-logo {
+    /* The full logo, straight on the glass: Tom chose this over a plate behind it */
+    display: flex;
+    flex: none;
+    overflow: clip;   /* so the logo does not stick out while it grows in */
+
+    /* Hidden until the big logo has scrolled out of view (script.js sets
+       .scrolled): no width, no height, and it cannot be clicked or focused */
+    width: 0;
+    height: 0;
+    margin: 0 -0.25rem 0 0;   /* cancels the bar's gap while hidden */
+    opacity: 0;
+    visibility: hidden;
+    transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s 0.25s;
+}
+.bar-logo img {
+    display: block;
+    flex: none;
+    width: 88px;
+    max-width: none;
+    height: 60px;
+}
+.scrolled .bar-logo {
+    /* 10px from the bar's left edge (8px padding + 2px) and 16px to the Blog
+       button (12px + the bar's 4px gap). The -2px above and below let the
+       60px logo fit in a bar of 72px (60px + 2 × 8px padding would be 76px). */
+    width: 88px;
+    height: 60px;
+    margin: -2px 12px -2px 2px;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;    /* as tall as the buttons */
+    height: 43px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tw-radius-button);
+    background: none;
+    color: var(--tw-color-text);
+    font-size: 0;   /* the link's text stays for screen readers; the icon shows instead */
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
-
-#container {
-    width: 90%;
-    max-width: 1000px;
-    min-width: 600px;
-    margin: auto;
-    background-image: url("background-paper.png");
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 5px -1px; /* h-offset v-offset blur spread color inset */
+.icon:hover { background: color-mix(in srgb, var(--tw-color-text) 12%, transparent); }
+.icon::before {
+    /* The icon, drawn in the text colour */
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+            mask: var(--icon) center / contain no-repeat;
 }
+/* LinkedIn and Instagram icons: Simple Icons (CC0) */
+.linkedin { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z%22/%3E%3C/svg%3E"); }
+.instagram { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077%22/%3E%3C/svg%3E"); }
 
-header {
-    font-family: 'Roboto Slab', serif;
-    overflow: auto;
-    margin-bottom: 10px;
+/* ---- Top of the page -------------------------------------------------------
+   The brand sheet's own composition: logo top right, the quote card overlapping
+   the portrait, the text flowing around the portrait and on underneath it. */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    grid-template-areas:
+        "subtitle logo"
+        "about    about";
+    padding-block: 1rem var(--chapter-gap);
 }
-
-header img {
-    border-radius: 50%;
-    width: 25%;
-    float: left;
+.logo {
+    grid-area: logo;
+    justify-self: end;
+    width: 300px;
+    margin: 0 -1.5rem 0 0;   /* sheet: the eyes stick out past the column */
 }
-
-.name {
-    float: left;
-    height: 100%;
-    width: 75%;
-    text-align: center;
-    margin-top: 2em;
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
-
-.name p {
-    font-style: italic;
-    margin: 0;
-    color: var(--subtle-text-color);
-}
-
-.name h1 {
-    margin: 0;
-    margin-top: 20px;
-    font-weight: normal;
-    font-size: 3em;
-}
-
-main h1 {
-    text-align: center;
+.hero .tw-subtitle {
+    grid-area: subtitle;
+    align-self: end;
     margin-bottom: 0;
+    text-wrap: balance;
+}
+/* Qstars IT's own logo in the subtitle: its capitals as tall as the subtitle's
+   and standing on the same line (the Q's tail hangs below it) */
+.employer {
+    height: 0.8em;
+    width: auto;
+    vertical-align: -0.13em;
+}
+/* No underline under the logo link; the focus ring still shows */
+.tw-subtitle a { text-decoration-line: none; }
+
+/* The portrait floats on the right; the quote card and the text flow around it */
+.about {
+    grid-area: about;
+    --portrait: 250px;
+}
+.about .tw-portrait {
+    float: right;
+    width: var(--portrait);
+    margin: 3.5rem 0 1.5rem 2rem;   /* the text keeps its distance on the left and below */
+    background: var(--tw-color-surface-cool);
+}
+.about .tw-quote {
+    /* An ordinary block, so it runs on under the portrait: its right end lies
+       20px over the photo (sheet: the card overlaps the portrait…) */
+    margin-top: 3.5rem;   /* same as the portrait, so their top edges line up */
+    margin-right: calc(var(--portrait) - 20px);
+    margin-bottom: 6.5rem;   /* the text starts below the mist bubble under the card */
+    z-index: 1;   /* …and sits on top of it */
+}
+.about > p { padding-inline: 1rem; }
+.about > p:last-child { margin-bottom: 0; }
+.hero .tw-bubble {
+    --tw-bubble-size: 610px;
+    grid-area: about;
+    left: -0.25rem;
+    top: 260px;   /* its tail just below the mist bubble under the quote */
 }
 
-main section {
-    text-align: justify;
+/* Wide screens: a bigger logo, up beside the bar, and a bigger portrait */
+@media (min-width: 1000px) {
+    :root { --side: 320px; }
+    .hero { margin-top: -3.5rem; }
+    .logo {
+        width: 420px;
+        margin-right: -2rem;
+    }
+    .about { --portrait: 300px; }
+    .hero .tw-bubble {
+        /* Behind the text, its tail showing between the first lines */
+        --tw-bubble-size: 640px;
+        left: 3rem;
+        top: 250px;
+    }
 }
 
-li {
-    margin: 1em 0px;
+/* ---- Random photos ---------------------------------------------------------
+   script.js picks one photo per <img data-photos>. Until it has, the image is
+   not shown (and so not downloaded). Without JavaScript the src photo shows. */
+.js img[data-photos] { display: none; }
+.js img[data-photos].picked { display: block; }
+
+/* ---- Below the top: sections ------------------------------------------------ */
+main > section,
+.wide-photo {
+    margin-bottom: var(--chapter-gap);
 }
 
-li a {
-    color: var(--main-text-color);
+/* ---- Educatie --------------------------------------------------------------
+   The list in a cool card, a random photo beside it in the narrow column.
+   The photo goes on the left (order), so the photos alternate down the page:
+   the portrait on the right, this one on the left. */
+.education {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    gap: 2rem;
 }
+.education .side-photo { order: -1; }
+.card {
+    padding: 2rem 2.5rem;
+    border-radius: var(--tw-radius-card);
+    background: var(--tw-color-surface-cool);
+}
+.years {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.years li {
+    /* Year in a fixed column, the title beside it */
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding-block: 0.375rem;
+}
+.years span { font-weight: var(--tw-weight-semibold); }
+.side-photo {
+    /* Takes no height of its own, so it stretches to the card's height */
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    object-fit: cover;
+    border-radius: var(--tw-radius-photo);
+    background: var(--tw-color-surface-cool);
+}
+/* Which part of each photo stays in view when it is cropped (at the sides on
+   wide screens, at the top and bottom on phones). First number: left to right,
+   second: top to bottom. 0% keeps the left or top edge, 100% the right or
+   bottom edge, 50% 50% the middle. One line per photo, found by its file name. */
+.side-photo[src$="DSC05257.jpg"] { object-position: 40% 60%; }   /* hands and jars, a little left of and below the middle */
+.side-photo[src$="DSC05319.jpg"] { object-position: 80% 35%; }   /* Tom at the right, and the top of his head */
+.side-photo[src$="DSC05426.jpg"] { object-position: 75% 30%; }   /* the phone, right of the middle */
+.side-photo[src$="DSC05464.jpg"] { object-position: 20% 50%; }   /* the small figure on the path at the left */
+.side-photo[src$="DSC05475.jpg"] { object-position: 20% 30%; }   /* Tom walking on the left */
 
-.date-column {
-    width: 25%;
+/* ---- Werkervaring and vrijwilligerswerk ------------------------------------
+   Period on the left, then a bar in the job's own colour, then the text.
+   A job inside a job (a placement via Qstars) gets its own bar just beside
+   its parent's, and its text moves in a little further. */
+.work {
+    position: relative;   /* for the bubble */
+}
+.job {
+    --bar: 12rem;   /* where the bar sits, measured from the left */
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    margin-top: 1.75rem;
+}
+h2 + .job { margin-top: 1rem; }   /* a little closer to its heading than to the next job */
+.job::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--bar);
+    width: 4px;
+    background: var(--color);
+}
+.job > * { grid-column: 2; }
+.job > :last-child,
+.job > :has(+ .job) { margin-bottom: 0; }   /* also the text just before a placement, so the gap above it is the usual one */
+.job .period {
+    grid-column: 1;
+    margin: 0;
+    padding-top: 0.2rem;   /* lines up with the h3 */
+    font-size: var(--tw-text-small);
     text-align: right;
-    vertical-align: top;
-    padding-top: 10px;
-    border-right-style: solid;
-    border-right-width: 4px;
-    border-right-color: #FF000000;
+}
+.job .role {
+    margin-bottom: 0.5em;
+    font-family: var(--tw-font-subtitle);
+    font-size: 1.125rem;
+    line-height: var(--tw-leading-subtitle);
+}
+.job .job {
+    grid-column: 1 / -1;
+    --bar: calc(12rem + 10px);   /* 6px of room after the parent's 4px bar */
+}
+.job .job > :not(.period) { padding-left: 1.5rem; }
+
+.work .tw-bubble {
+    --tw-bubble-size: 30rem;
+    top: 3rem;
+    right: calc(50% - 50vw - 8rem);   /* 8rem past the right edge of the screen */
 }
 
-.sub-item {
-    border-left-style: solid;
-    border-left-width: 4px;
-    padding-left: 2em;
+/* ---- Wide photo ------------------------------------------------------------
+   Twice as wide as it is tall: a little lower than a 16:9 video frame. */
+.wide-photo {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: var(--tw-radius-photo);
 }
+/* Which part stays in view, per photo (same numbers as for the side photo above) */
+.wide-photo[src$="DSC05302.jpg"] { object-position: 50% 40%; }   /* the whole cup */
+.wide-photo[src$="DSC05550.jpg"] { object-position: 50% 50%; }   /* Tom from head to shoes */
 
-main table td {
-    padding: 5px;
+/* ---- Publicatie ------------------------------------------------------------
+   A warm card: the video still on the left, the text on the right. */
+.publication {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 0.5rem 2rem;
+    align-items: start;
+    box-sizing: border-box;   /* the padding stays inside the column */
+    padding: 2rem 2.5rem;
+    border-radius: var(--tw-radius-card);
+    background: var(--tw-color-surface-warm);
 }
-
-main table tr {
-    margin-bottom: 20px;
+.publication h2 { grid-column: 1 / -1; }
+.publication > a { display: block; }
+.publication img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--tw-radius-card);
 }
+.publication p { margin: 0; }
 
-main table h2 {
-    /* Bedrijfsnaam */
-    margin: 0;
-    font-weight: 300;
-}
-
-main table h3 {
-    /* Functie */
-    margin: 0;
-    margin-bottom: 5px;
-    font-weight: 100;
-}
-
+/* ---- Footer ---------------------------------------------------------------- */
 footer {
-    text-align: center;
-    color: var(--subtle-text-color);
+    width: var(--column);
+    margin: 0 auto;
+    padding-bottom: 3rem;
+    font-size: var(--tw-text-small);
+}
+footer p { margin: 0; }
+
+/* ---- Tablets ---------------------------------------------------------------
+   The Educatie card gets tall here (long titles in a narrow card), so the photo
+   beside it keeps its own shape instead of stretching into a thin strip. */
+@media (max-width: 999px) {
+    /* Only a line or two would fit beside the portrait here, so the text
+       starts below it (clear) and runs at full width */
+    .about .tw-quote + p { clear: right; }
+
+    .side-photo {
+        align-self: start;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 2 / 3;
+    }
 }
 
-footer a {
-    color: var(--subtle-text-color);
+/* ---- Small screens --------------------------------------------------------- */
+@media (max-width: 760px) {
+    /* The bar in the middle, a little less padding */
+    main { padding-top: calc(0.75rem + 55px); }
+    .bar {
+        left: 0;
+        right: 0;
+        margin-inline: auto;
+        padding: 0.375rem;
+        border-radius: 15px;
+    }
+    .scrolled .bar-logo { margin-block: 0; margin-left: 4px; }   /* 10px from the edge, bar 72px tall (60px + 2 × 6px) */
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "logo" "subtitle" "about";
+    }
+    .logo {
+        width: min(100%, 340px);
+        margin-right: 0;
+    }
+    .hero .tw-subtitle { margin-top: 1.5rem; }
+    /* No room to flow around the portrait: quote card, then the portrait, then
+       the text, one below the other (order puts the quote before the portrait) */
+    .about {
+        display: flex;
+        flex-direction: column;
+    }
+    .about .tw-quote {
+        order: -1;
+        margin-top: 2.5rem;
+        margin-right: 0;
+        margin-bottom: 0;
+    }
+    .about .tw-portrait {
+        /* Same overlap as on wide screens, turned a quarter: the card sits on the photo's top edge */
+        float: none;
+        align-self: flex-end;
+        width: min(280px, 80%);
+        margin: -20px 0 0;
+    }
+    .about > p { padding-inline: 0; }
+    .about .tw-portrait + .tw-quote + p { margin-top: 2.25rem; }
+    .hero .tw-bubble {
+        --tw-bubble-size: 420px;
+        left: -3rem;
+        top: 25.75rem;   /* behind the start of the text, below the portrait */
+    }
+
+    .education {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+    .education .side-photo { order: 0; }   /* card first, photo below it */
+    .card { padding: 1.5rem 1.25rem; }
+    .side-photo { aspect-ratio: 4 / 5; }
+
+    /* Bar on the left edge, period above the title */
+    .job {
+        --bar: 0px;
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 1.125rem;
+    }
+    h2 + .job { margin-top: 0.75rem; }
+    .job > *,
+    .job .period { grid-column: 1; }
+    .job > :not(.job) { padding-left: 1.25rem; }
+    .job .period {
+        padding-top: 0;
+        text-align: left;
+    }
+    .job .job {
+        grid-column: 1;
+        --bar: 10px;   /* 6px of room after the parent's bar */
+    }
+    .job .job > :not(.job) { padding-left: 1.875rem; }   /* 16px clear of its bar, like the other jobs */
+
+    .work .tw-bubble {
+        --tw-bubble-size: 22rem;
+        right: calc(50% - 50vw - 6rem);
+    }
+
+    .publication {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+/* Very narrow phones: a little less padding so the bar still fits */
+@media (max-width: 350px) {
+    .bar .tw-btn { padding-inline: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar-logo,
+    .icon { transition: none; }
+}
+
+/* Visitors who asked their system for less transparency get a solid bar */
+@media (prefers-reduced-transparency: reduce) {
+    .bar,
+    .lens .bar {
+        background: var(--tw-color-bg);
+        -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+    }
+}
+
+/* A fixed bar would be printed on every page. (At the end of the file, so it
+   wins over the .bar rules above.) */
+@media print {
+    .bar { display: none; }
 }

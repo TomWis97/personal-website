@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
     <head>
+        <meta charset="UTF-8">
         <!--
 
             H H EEE Y Y !
@@ -10,210 +11,170 @@
             If you're reading this, please keep in mind that I'm a sysadmin. Not a webdeveloper. :)
 
         -->
+        <!--
+            How to edit this page:
+            - Text: change it right here. Colours, fonts and buttons come from brand/, the layout from style.css.
+            - Photos: every <img data-photos="..."> shows one of the listed files at random. They live in the
+              same folder as its src. To add one, put the file in that folder and add its name to the list.
+              Sizes: photos/me 800x800 (square), photos/ambience 800x1200, photos/landscape 1600 wide.
+            - Jobs: copy an <article class="job"> block, change the text and its color. A job inside
+              another job (ASML inside Qstars IT) is a placement through that employer.
+            - Top of the page: in <div class="about"> the portrait comes first, so the quote and the
+              text can flow around it. Keep that order: portrait, quote, then the paragraphs.
+            - Photos that are cropped (the one beside Educatie): style.css has one line per photo,
+              ".side-photo[src$=...] { object-position: ... }", that says which part stays in view.
+            - Education: one <li> per line, with the year in a <span>.
+        -->
         <title>Tom Wishaupt</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" type="text/css" href="src/clippy.css" media="all">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#006aff"/>
-        <meta charset="UTF-8">
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-2R6GH9DN90"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-2R6GH9DN90');
-        </script>
-        <script>
-            console.log("Hi there! Nothing to see here, aside from my probably ugly code.");
-            var darkMode = false;
-            function toggleDarkMode() {
-                if ( darkMode == false ) {
-                    document.documentElement.style.setProperty("--main-text-color", "#FFFFFF");
-                    document.documentElement.style.setProperty("background-image", "url('background-dark-wood.png')");
-                    document.getElementById('container').style.setProperty("background-image", "url('background-dark-denim.png')");
-                    document.getElementById('darktoggle').style.setProperty("filter", "invert(100%)");
-                    darkMode = true;
-                }
-                else {
-                    document.documentElement.style.setProperty("--main-text-color", "#000000");
-                    document.documentElement.style.setProperty("background-image", "url('background-wood.png')");
-                    document.getElementById('container').style.setProperty("background-image", "url('background-paper.png')");
-                    document.getElementById('darktoggle').style.setProperty("filter", "invert(0%)");
-                    darkMode = false;
-                }
-            }
-        </script>
-        <!-- Matomo -->
-        <script>
-          var _paq = window._paq = window._paq || [];
-          /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-          _paq.push(['trackPageView']);
-          _paq.push(['enableLinkTracking']);
-          (function() {
-            var u="//matomo.tomwishaupt.nl/";
-            _paq.push(['setTrackerUrl', u+'matomo.php']);
-            _paq.push(['setSiteId', '1']);
-            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-          })();
-        </script>
-        <!-- End Matomo Code -->
+        <meta name="color-scheme" content="only light">
+        <link rel="icon" href="favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="brand/tokens.css">
+        <link rel="stylesheet" href="brand/components.css">
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
     </head>
     <body>
-        <img class="button" src="day-and-night.svg" id="darktoggle" alt="Toggle dark mode" onclick="toggleDarkMode()">
-        <div id="container">
-            <header>
-                <img src="profile.jpg" alt="Foto van mij.">
-                <div class="name">
-                    <p>Hallo, ik ben</p>
-                    <h1>Tom Wishaupt</h1>
+        <nav class="bar" aria-label="Links">
+            <!-- The logo in the bar only shows once the big one has scrolled out of view. -->
+            <a class="bar-logo" href="#" title="Naar boven">
+                <img src="brand/logo.png" alt="" width="88" height="60">
+            </a>
+            <a class="tw-btn tw-btn--primary" href="/blog">Blog</a>
+            <a class="icon linkedin" href="https://www.linkedin.com/in/tom-wishaupt-52b554104/" title="LinkedIn">LinkedIn</a>
+            <a class="icon instagram" href="https://instagram.com/tomwis97" title="Instagram">Instagram</a>
+        </nav>
+        <main class="tw-stage">
+            <header class="hero">
+                <h1 class="logo">
+                    <img src="brand/logo.png" alt="Tom Wishaupt – IT specialist" width="320" height="218" loading="lazy">
+                </h1>
+                <p class="tw-subtitle">Linux Cloud Engineer bij&nbsp;<a href="https://qstars.nl"><img class="employer" src="qstars-it.png" alt="Qstars IT" width="800" height="93"></a></p>
+                <div class="about">
+                    <!-- One of the photos in data-photos is shown at random. They live in the same folder as src. -->
+                    <img class="tw-portrait" src="photos/me/DSC05360.jpg" alt="Portret van Tom Wishaupt" loading="lazy"
+                         data-photos="DSC05268.jpg DSC05360.jpg DSC05390.jpg DSC05448.jpg DSC05561.jpg">
+                    <blockquote class="tw-quote tw-quote--bubble">
+                        <p>Ik vind het echt leuk om samen met leuke mensen een mooi resultaat neer te zetten!</p>
+                    </blockquote>
+                    <p>Van jongs af aan heb ik een passie voor de IT, met name op gebied van systeembeheer. Daarom was de keuze voor de opleiding System and Network Engineering bij de Hogeschool Utrecht gemakkelijk. Problemen los ik op door ze op te delen in kleinere problemen, daar de samenhang in te zien, creatief te denken en nauwkeurig te werken.</p>
+                    <p>Ik vind het leuk om voor mensen klaar te staan. Dit samen met humor en goede communicatie maakt mij een echte teamplayer. Het geeft mij energie om met een team iets te realiseren, hierbij neem ik vaak een coördinerende rol. Het is voor mij belangrijk om mezelf te blijven ontwikkelen in soft en hard skills.</p>
+                    <p>In mijn vrije tijd vermaak ik mij met klimmen (toprope), domotica, 3D-printen en mijn homelab.</p>
                 </div>
+                <div class="tw-bubble tw-bubble--cream tw-bubble--eye" aria-hidden="true"></div>
             </header>
-            <main>
-                <section>
-                    Van jongs af aan heb ik een passie voor de IT, met name op gebied van systeembeheer. Daarom was de keuze voor de opleiding System and Network Engineering bij de Hogeschool Utrecht gemakkelijk. Problemen los ik op door ze op te delen in kleinere problemen, daar de samenhang in te zien, creatief te denken en nauwkeurig te werken. Ik vind het leuk om voor mensen klaar te staan. Dit samen met humor en goede communicatie maakt mij een echte teamplayer. Het geeft mij energie om met een team iets te realiseren, hierbij naam ik vaak een coördinerende rol. Het is voor mij belangrijk om mezelf te blijven ontwikkelen in soft en hard skills. In mij vrije tijd vermaak ik mij met klimmen (toprope), domotica, 3D-printen en mijn homelab.
-                </section>
-                <h1>Educatie</h1>
-                <ul>
-                    <li><a href="https://badges.suse.com/c56ecb25-922e-405b-934c-56a17f2ea446#acc.b3ug8FI0">SUSE Certified Deployment Specialist in Rancher Kubernetes Engine 2 (2025)</a></li>
-                    <li><a href="https://www.credly.com/badges/7f12daf9-e14e-4572-b290-35720a09222e/public_url">Red Hat Certified Specialist in Containers (2024)</a></li>
-                    <li><a href="https://www.credly.com/badges/ad3a87cb-2129-408b-a668-006cf92a14ff/public_url">The Linux Foundation: Certified Kubernetes Application Developer (2023)</a></li>
-                    <li><a href="https://www.credly.com/badges/c415ab57-c042-4f30-8243-8e1e62cdb865/public_url">The Linux Foundation: Certified Kubernetes Administrator (2023)</a></li>
-                    <li><a href="https://www.credly.com/badges/da8191db-34bf-47b2-afb8-2538bc344276/public_url">Red Hat Certified Specialist in OpenShift Administration (2022)</a></li>
-                    <li><a href="https://www.credly.com/badges/d1e2462f-79c5-41ad-b051-df23eddf24c7/public_url">Red Hat Certified Specialist in Advanced Automation: Ansible Best Practices (2021)</a></li>
-                    <li><a href="https://www.credly.com/badges/779767de-0329-4a32-82d3-312c1dbb51e2/public_url">Red Hat Certified Engineer (2019)</a></li>
-                    <li><a href="https://www.credly.com/badges/eaf1dbab-dafb-4d3d-84d3-a6e65929f16e/public_url">Red Hat Certified System Administrator (2019)</a></li>
-                    <li>Hbo System and Network Engineering (2018, Hogeschool Utrecht)</li>
-                </ul>
-                <h1>Werkervaring</h1>
-                <table>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #7c2a8f;">mei 2022 - </td>
-                        <td>
-                            <h2>Qstars IT</h2>
-                            <h3>Linux Cloud Engineer</h3>
-                            Binnen deze functie word ik ingezet bij andere organisaties op gebied van Ansible, OpenShift en andere cloudtechnologieën.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #7c2a8f;">juni 2025 - </td>
-                        <td class="sub-item" style="border-left: 4px solid #10069f;">
-                            <h2>ASML (via Qstars IT)</h2>
-                            <h3>DevOps Engineer</h3>
-                            Bij ASML werk ik aan het op Rancher gebaseerde containerplaform welke door ontwikkelaars wordt afgenomen. Hierbij werk ik via het Infra-As-Code principe met verschillende tools zoals Terraform, Helm, Ansible en Google Cloud. Dit doe ik in een Agile team van DevOps engineers.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #7c2a8f;">mei 2022 - april 2025</td>
-                        <td class="sub-item" style="border-left: 4px solid #39870c;">
-                            <h2>Logius (via Qstars IT)</h2>
-                            <h3>DevOps Engineer / Operationeel Beheerder</h3>
-                            Bij Logius was ik werkzaam binnen de Agile Release Train "Gegevens en Berichten" voor de MijnOverheid dienst. Hier hield ik mij bezig met de migratie naar een nieuwe infrastructuur, het inrichten van de hosting van de nieuwe front-end en het dagelijkse beheer rondom MijnOverheid.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #f9e11e;">sep. 2018 - mrt. 2022</td>
-                        <td>
-                            <h2>RIVM (SSC-Campus)</h2>
-                            <h3>OpenShift Engineer</h3>
-                            Binnen deze functie heb ik onder meer gewerkt aan de doorontwikeling, het onderhoud en de dagelijkse werkzaamheden van het containerhostingplatform, gebaseerd op Red Hat OpenShift.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #f9e11e;">feb. 2018 - jun. 2018</td>
-                        <td>
-                            <h2>SSC-Campus (onderdeel van RIVM)</h2>
-                            <h3>Afstudeerstage OpenShift containerhostingplatform</h3>
-                            Tijdens mijn afstudeerstage heb ik voor SSC-Campus enkele vragen beantwoord die men had omtrent het bijwerken en beveiligen van het OpenShift platform.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #f9e11e;">feb. 2017 - jun. 2017</td>
-                        <td>
-                            <h2>SSC-Campus (onderdeel van RIVM)</h2>
-                            <h3>Project pakketselectie containerhostingplatform</h3>
-                            In samenwerking met drie medestudenten heb ik een pakketselectie gedaan voor het containerhostingplatform bij het SSC-Campus.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #f9e11e;">aug. 2016 - jan. 2017</td>
-                        <td>
-                            <h2>SSC-Campus (onderdeel van RIVM)</h2>
-                            <h3>Stagair werkplekbeheer</h3>
-                            Tijdens deze stage heb ik onderzoek gedaan naar de mogelijkheden van een Linux VDI. Hierbij heb ik (o.a.) met Citrix en Red Hat Enterprise Virtualization gewerkt.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #34AAE1">feb. 2016 - aug. 2016</td>
-                        <td>
-                            <h2>Studentaanhuis.nl</h2>
-                            <h3>Field Technician</h3>
-                        </td>
-                    </tr>
-                </table>
-                <h1>Vrijwilligerswerk</h1>
-                <table>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #45B69D;">nov. 2025 - </td>
-                        <td>
-                            <h2>Huibertstroom</h2>
-                            Werkzaamheden rondom de website van Huibertstroom.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #ce3354;">sep. 2019 - </td>
-                        <td>
-                            <h2>Stichting Vitaal Dorp</h2>
-                            Diverse werkzaamheden rondom de IT-voorzieningen van Stichting Vitaal Dorp in Everdingen.
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #e33406;">aug. 2019 - </td>
-                        <td>
-                            <h2>Taizé in Utrecht</h2>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="date-column" style="border-right-color: #000000;">nov. 2023 - jan. 2025</td>
-                        <td>
-                            <h2>Everdingse Courant</h2>
-                            <h3>Redacteur</h3>
-                        </td>
-                    </tr>
-                </table>
-                <h1>Publicatie</h1>
-                <a href="https://www.youtube.com/watch?v=I8Ht_0zJtnY"><img style="width: 25%; border-radius: 5px; margin: auto; display: block;" src="tweakers-video.png" alt="Een beeld uit de video waar ik op sta."></a>
-                <section>
-                    Op 17 mei 2021 zijn er <a href="https://tweakers.net/plan/3104/werken-bij-het-rivm-coronacrisis-zorgt-voor-technologische-vernieuwing.html">een filmpje en artikel op Tweakers</a> gepubliceerd waarin ik word geïnterviewd over mijn werk. Deze advertorial is onderdeel van <a href="https://www.werkenvoornederland.nl">Werken voor Nederland</a>.
-                </section>
-            </main>
-        </div>
+
+            <section class="education">
+                <div class="card">
+                    <h2>Educatie</h2>
+                    <ul class="years">
+                        <li><span>2026</span> <a href="https://badges.suse.com/a56069f4-00a0-4539-a6c3-09497008346a">SUSE Certified Administrator in Rancher Kubernetes Engine 2</a></li>
+                        <li><span>2025</span> <a href="https://badges.suse.com/c56ecb25-922e-405b-934c-56a17f2ea446#acc.b3ug8FI0">SUSE Certified Deployment Specialist in Rancher Kubernetes Engine 2</a></li>
+                        <li><span>2024</span> <a href="https://www.credly.com/badges/7f12daf9-e14e-4572-b290-35720a09222e/public_url">Red Hat Certified Specialist in Containers</a></li>
+                        <li><span>2023</span> <a href="https://www.credly.com/badges/ad3a87cb-2129-408b-a668-006cf92a14ff/public_url">The Linux Foundation: Certified Kubernetes Application Developer</a></li>
+                        <li><span>2023</span> <a href="https://www.credly.com/badges/c415ab57-c042-4f30-8243-8e1e62cdb865/public_url">The Linux Foundation: Certified Kubernetes Administrator</a></li>
+                        <li><span>2022</span> <a href="https://www.credly.com/badges/da8191db-34bf-47b2-afb8-2538bc344276/public_url">Red Hat Certified Specialist in OpenShift Administration</a></li>
+                        <li><span>2021</span> <a href="https://www.credly.com/badges/d1e2462f-79c5-41ad-b051-df23eddf24c7/public_url">Red Hat Certified Specialist in Advanced Automation: Ansible Best Practices</a></li>
+                        <li><span>2019</span> <a href="https://www.credly.com/badges/779767de-0329-4a32-82d3-312c1dbb51e2/public_url">Red Hat Certified Engineer</a></li>
+                        <li><span>2019</span> <a href="https://www.credly.com/badges/eaf1dbab-dafb-4d3d-84d3-a6e65929f16e/public_url">Red Hat Certified System Administrator</a></li>
+                        <li><span>2018</span> Hbo System and Network Engineering (Hogeschool Utrecht)</li>
+                    </ul>
+                </div>
+                <img class="side-photo" src="photos/ambience/DSC05319.jpg" alt="" loading="lazy" data-photos="DSC05257.jpg DSC05319.jpg DSC05426.jpg DSC05464.jpg DSC05475.jpg">
+            </section>
+
+            <!-- Each job has its own colour (--color) for the bar beside it -->
+            <section class="work">
+                <h2>Werkervaring</h2>
+                <article class="job" style="--color: #7c2a8f">
+                    <p class="period">mei 2022 – nu</p>
+                    <h3>Qstars IT</h3>
+                    <p class="role">Linux Cloud Engineer</p>
+                    <p>Binnen deze functie word ik ingezet bij andere organisaties op gebied van Ansible, OpenShift en andere cloudtechnologieën.</p>
+                    <article class="job" style="--color: #10069f">
+                        <p class="period">juni 2025 – nu</p>
+                        <h3>ASML (via Qstars IT)</h3>
+                        <p class="role">DevOps Engineer</p>
+                        <p>Bij ASML werk ik aan het op Rancher gebaseerde containerplatform welke door ontwikkelaars wordt afgenomen. Hierbij werk ik via het Infra-As-Code principe met verschillende tools zoals Terraform, Helm, Ansible en Google Cloud. Dit doe ik in een Agile team van DevOps engineers.</p>
+                    </article>
+                    <article class="job" style="--color: #39870c">
+                        <p class="period">mei 2022 – april 2025</p>
+                        <h3>Logius (via Qstars IT)</h3>
+                        <p class="role">DevOps Engineer / Operationeel Beheerder</p>
+                        <p>Bij Logius was ik werkzaam binnen de Agile Release Train "Gegevens en Berichten" voor de MijnOverheid dienst. Hier hield ik mij bezig met de migratie naar een nieuwe infrastructuur, het inrichten van de hosting van de nieuwe front-end en het dagelijkse beheer rondom MijnOverheid.</p>
+                    </article>
+                </article>
+                <article class="job" style="--color: #f9e11e">
+                    <p class="period">sep. 2018 – mrt. 2022</p>
+                    <h3>RIVM (SSC-Campus)</h3>
+                    <p class="role">OpenShift Engineer</p>
+                    <p>Binnen deze functie heb ik onder meer gewerkt aan de doorontwikkeling, het onderhoud en de dagelijkse werkzaamheden van het containerhostingplatform, gebaseerd op Red Hat OpenShift.</p>
+                </article>
+                <article class="job" style="--color: #f9e11e">
+                    <p class="period">feb. 2018 – jun. 2018</p>
+                    <h3>SSC-Campus (onderdeel van RIVM)</h3>
+                    <p class="role">Afstudeerstage OpenShift containerhostingplatform</p>
+                    <p>Tijdens mijn afstudeerstage heb ik voor SSC-Campus enkele vragen beantwoord die men had omtrent het bijwerken en beveiligen van het OpenShift platform.</p>
+                </article>
+                <article class="job" style="--color: #f9e11e">
+                    <p class="period">feb. 2017 – jun. 2017</p>
+                    <h3>SSC-Campus (onderdeel van RIVM)</h3>
+                    <p class="role">Project pakketselectie containerhostingplatform</p>
+                    <p>In samenwerking met drie medestudenten heb ik een pakketselectie gedaan voor het containerhostingplatform bij het SSC-Campus.</p>
+                </article>
+                <article class="job" style="--color: #f9e11e">
+                    <p class="period">aug. 2016 – jan. 2017</p>
+                    <h3>SSC-Campus (onderdeel van RIVM)</h3>
+                    <p class="role">Stagiair werkplekbeheer</p>
+                    <p>Tijdens deze stage heb ik onderzoek gedaan naar de mogelijkheden van een Linux VDI. Hierbij heb ik (o.a.) met Citrix en Red Hat Enterprise Virtualization gewerkt.</p>
+                </article>
+                <article class="job" style="--color: #34aae1">
+                    <p class="period">feb. 2016 – aug. 2016</p>
+                    <h3>Studentaanhuis.nl</h3>
+                    <p class="role">Field Technician</p>
+                </article>
+                <div class="tw-bubble tw-bubble--mist tw-bubble--eye" aria-hidden="true"></div>
+            </section>
+
+            <img class="wide-photo" src="photos/landscape/DSC05552.jpg" alt="" loading="lazy" data-photos="DSC05302.jpg DSC05550.jpg DSC05552.jpg">
+
+            <section class="volunteering">
+                <h2>Vrijwilligerswerk</h2>
+                <article class="job" style="--color: #363320">
+                    <p class="period">aug. 2026 - nu</p>
+                    <h3>Human Nature Community</h3>
+                    <p>Vrijwilliger bij Human Nature Community, een community die zich bezighoudt met persoonlijke ontwikkeling, verbinding en lichaamsbewustzijn. Ik ondersteun bij de voorbereiding van de workshops en bijeenkomsten.</p>
+                </article>
+                <article class="job" style="--color: #45b69d">
+                    <p class="period">nov. 2025 – nu</p>
+                    <h3>Huibertstroom</h3>
+                    <p>Werkzaamheden rondom de website van Huibertstroom.</p>
+                </article>
+                <article class="job" style="--color: #ce3354">
+                    <p class="period">sep. 2019 – nu</p>
+                    <h3>Stichting Vitaal Dorp</h3>
+                    <p>Diverse werkzaamheden rondom de IT-voorzieningen van Stichting Vitaal Dorp in Everdingen.</p>
+                </article>
+                <article class="job" style="--color: #e33406">
+                    <p class="period">aug. 2019 – april 2026</p>
+                    <h3>Taizé in Utrecht</h3>
+                </article>
+                <article class="job" style="--color: #000000">
+                    <p class="period">nov. 2023 – jan. 2025</p>
+                    <h3>Everdingse Courant</h3>
+                    <p class="role">Redacteur</p>
+                </article>
+            </section>
+
+            <section class="publication">
+                <h2>Publicatie</h2>
+                <a href="https://www.youtube.com/watch?v=I8Ht_0zJtnY"><img src="photos/tweakers-video.jpg" alt="Een beeld uit de video waar ik op sta." width="960" height="540" loading="lazy"></a>
+                <p>Op 17 mei 2021 zijn er <a href="https://tweakers.net/plan/3104/werken-bij-het-rivm-coronacrisis-zorgt-voor-technologische-vernieuwing.html">een filmpje en artikel op Tweakers</a> gepubliceerd waarin ik word geïnterviewd over mijn werk. Deze advertorial is onderdeel van <a href="https://www.werkenvoornederland.nl">Werken voor Nederland</a>.</p>
+            </section>
+        </main>
         <footer>
-            <p>&#169;&nbsp;<span id="year"></span>&nbsp;Tom Wishaupt.<br>Achtergronden van <a href="https://www.toptal.com/designers/subtlepatterns">Toptal Subtle Patterns</a>.<br>Icoontje gemaakt door <a href="https://www.flaticon.com/authors/smashicons" title="Smashicons">Smashicons</a> van <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a>.</p>
+            <p>© <span id="year">2026</span> Tom Wishaupt. Foto's en branding door Babiche Israël van <a href="https://studiopook.nl">Studio Pook</a>.</p>
         </footer>
-        <script>
-            document.getElementById("year").innerHTML = new Date().getFullYear();
-        </script>
-        <!-- jQuery 1.7+ -->
-        <script src="src/jquery-3.6.0.min.js"></script>
-
-        <!-- Clippy.js -->
-        <script src="build/clippy.min.js"></script>
-
-        <!-- Init script -->
-        <script type="text/javascript">
-            clippy.load('Clippy', function(agent){
-                // do anything with the loaded agent
-                agent.show();
-                agent.speak("Welkom! Tom is niet op zoek naar een andere baan, bedankt voor je interesse!");
-            });
-        </script>
-        <script>
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                toggleDarkMode();
-            }
-        </script>
     </body>
 </html>
